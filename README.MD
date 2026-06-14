@@ -1,13 +1,13 @@
-# 💰 Finance Analytics Dashboard
+# 💰 FinSight — Finance Analytics Dashboard
 
-A complete end-to-end financial analytics project built on 50,069 bank transactions and 5,000 customers — covering executive KPIs, customer segmentation, transaction failure intelligence, and channel performance analysis across a 5-page Power BI dashboard, Python EDA, and a machine learning churn prediction model.
+A complete end-to-end financial analytics platform built on 50,069 bank transactions and 5,000 customers — featuring 8 interactive Power BI pages covering executive KPIs, transaction intelligence, RFM customer segmentation, failure analysis, and channel performance, with drill-through investigation on every major page.
 
 ![PowerBI](https://img.shields.io/badge/Power%20BI-F2C811?style=flat&logo=powerbi&logoColor=black)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat&logo=pandas&logoColor=white)
-![Scikit-learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=flat&logo=scikit-learn&logoColor=white)
-![XGBoost](https://img.shields.io/badge/XGBoost-189ABE?style=flat)
 ![Domain](https://img.shields.io/badge/Domain-Banking%20%26%20Finance-darkgreen?style=flat)
+![Pages](https://img.shields.io/badge/Dashboard-8%20Pages-blue?style=flat)
+![Status](https://img.shields.io/badge/Status-Active%20Development-orange?style=flat)
 
 ---
 
@@ -21,79 +21,63 @@ A complete end-to-end financial analytics project built on 50,069 bank transacti
 
 ## 📌 Project Overview
 
-Built to answer 5 distinct business questions that a banking analytics team actually tracks:
+FinSight is a multi-layer financial analytics platform that answers the core questions every banking analytics team tracks — who are the most valuable customers, where is the business losing money, which channels are underperforming, and what does every individual transaction look like under the hood.
 
-| # | Business Question | Dashboard Page |
-|---|---|---|
-| 1 | How is the business performing overall? | Executive Overview |
-| 2 | What are the individual transaction details? | Drill-Down Grid |
-| 3 | Who are the most and least valuable customers? | RFM Segmentation |
-| 4 | Where are we losing money and why? | Failure Analysis |
-| 5 | Which channels drive value and which need fixing? | Channel Intelligence |
-
-Followed a professional BI delivery workflow throughout:
+**Platform architecture:**
 
 ```
-Business Requirements → Python EDA → Power BI (5 pages) → Python ML → Churn Model Deployment
+Business Requirements → Python RFM Engine → 8-Page Power BI Dashboard → Python ML Model (Coming Soon)
 ```
 
 ---
 
-## 🗺️ Project Architecture
+## 🗺️ Dashboard — 8 Pages
 
-```
-Finance-Analytics-Project/
-│
-├── Part 1 — Power BI Dashboard (5 pages)
-│   ├── Page 1: Executive Overview          [Guided]
-│   ├── Page 2: Drill-Down Grid View        [Guided]
-│   ├── Page 3: RFM Customer Intelligence   [Original]
-│   ├── Page 4: Failure Analysis            [Original]
-│   └── Page 5: Channel Intelligence        [Original]
-│
-├── Part 2 — Python Deep EDA
-│   └── Finance.ipynb
-│
-└── Part 3 — Churn Prediction ML Model
-    └── churn_model.ipynb + Streamlit app
-```
-
-> Pages 3, 4, 5 and Parts 2–3 are original work not part of the guided project.
+| # | Page | Purpose | Type |
+|---|---|---|---|
+| 1 | Overview Analysis | Executive KPIs + Dynamic Metrics | Main |
+| 2 | Transactions | Drill-through transaction detail | Drill-Through |
+| 3 | RFM Customer Intelligence | Customer segmentation by value | Main |
+| 4 | RFM Detail | Individual customer-level drill-down | Drill-Through |
+| 5 | Failure Analysis | Transaction failure intelligence | Main |
+| 6 | Failure Detail | Individual failed transaction drill-down | Drill-Through |
+| 7 | Channel Intelligence | Channel performance and comparison | Main |
+| 8 | Channel Details | Individual channel transaction drill-down | Drill-Through |
 
 ---
 
-## 📊 Page 1 — Executive Overview
+## 📊 Page 1 — Overview Analysis
 
-**KPIs (with YoY comparison):** Total Amount · Total Transactions · Average Transaction Value · Total Fees · Total Tax
+**KPIs (5 cards with YoY comparison):**
+Total Amount · Total Transactions · Avg Transaction Value · Total Fees · Total Tax
 
-**Charts:**
+All KPIs include YoY growth % — Total Amount +43.00% vs previous year, Total Transactions +42.71%, Total Fees +44.02%.
 
-| Visual | Type | Purpose |
-|---|---|---|
-| Total Amount by Month | Line Chart | Seasonal trends and spikes |
-| Transaction Status | Donut | Success vs Failed vs Pending |
-| Amount by Customer Segment | Bar | Retail, Premium, SME, Corporate, Wealth |
-| Amount by State | Bar | Regional performance |
-| Transaction Type Breakdown | Matrix | 10 types — amount, fees, tax, count |
-| Amount by Gender | Donut | Male vs Female split |
+**Dynamic Metric Selector:** A slicer allows switching the entire page between Total Amount / Total Fees / Total Tax — all 6 charts update simultaneously.
 
-**Filters:** Year · Dynamic Measure · Occupation · Category
+**Charts:** Total Tax by Month (area) · Total Tax by Transaction Status (donut) · Total Tax by Customer Segment (bar) · Total Tax by State (bar) · Transaction Type Analysis matrix (Amount, Fees, Tax, Count per type) · Total Tax by Gender (donut)
 
 ---
 
-## 📋 Page 2 — Drill-Down Grid View
+## 📋 Page 2 — Transactions (Drill-Through)
 
-Tabular drill-down from summary KPIs to individual transaction records in one click.
+Accessible by right-clicking any chart on Page 1 → Drill Through → Transactions.
+
+**KPIs:** Same 5 KPIs with YoY comparison, automatically filtered to drilled selection.
+
+**Table columns:** Transaction ID · Date · Transaction Type · Total Amount · Total Fees · Total Tax · Customer Segment · Gender · State · Customer Name
+
+**Slicers:** Transaction Status · Transaction Type · Customer Segment
 
 ---
 
-## 🧠 Page 3 — RFM Customer Intelligence *(Original)*
+## 🧠 Page 3 — RFM Customer Intelligence
 
 > *"Who are your most valuable customers?"*
 
-**What is RFM?**
+**What is RFM?** Each customer scored 1–4 on Recency (how recently they transacted), Frequency (how often), and Monetary (total spend). Combined score (max 12) assigns a segment.
 
-Each customer is scored 1–4 on Recency (how recently they transacted), Frequency (how often), and Monetary (how much). Combined score (max 12) assigns a segment.
+**KPIs:** Total Customers: 3,978 · Inactive: 1,022 · Champions: 1,132 · At Risk: 781 · Avg Champion Spend: ₹1,78,460
 
 **Segmentation Results:**
 
@@ -106,71 +90,100 @@ Each customer is scored 1–4 on Recency (how recently they transacted), Frequen
 | Dormant | 361 | 9.1% | ₹20,590 |
 
 **Key Findings:**
-
 - Champions spend **8.7× more** than Dormant customers
 - Champion avg recency: 42 days vs Dormant: 448 days — scoring validated
-- Retail produces 596 Champions; Wealth produces only 50 — highest income segment is underengaged
-- **1,022 customers (20.4% of base) never completed a successful transaction** — dormant account problem
+- Retail produces 596 Champions; Wealth only 50 — highest income segment is underengaged
+- 1,022 customers (20.4%) never completed a successful transaction
 
-**How it was built:** Python script (`rfm_analysis.py`) on successful transactions only (42,921 of 50,069). Quartile binning via `pd.qcut`. Output (`rfm_segments.csv`) loaded as self-contained third table in Power BI.
+**Charts:** Customers by Segment (donut) · Customers by Transaction Count (column) · Avg Recency by Segment (bar) · RFM Segment × Customer Segment (matrix) · Avg Spend by Segment (bar) · RFM Score Distribution (column)
+
+**How it was built:** Python script (`rfm_analysis.py`) running on successful transactions only (42,921 of 50,069). Quartile binning via `pd.qcut`. Output (`rfm_segments.csv`) loaded as a self-contained third table in Power BI.
 
 ---
 
-## ⚠️ Page 4 — Failure Analysis *(Original)*
+## 👤 Page 4 — RFM Detail (Drill-Through)
+
+Accessible by right-clicking any chart on Page 3 → Drill Through → RFM Detail.
+
+**KPIs:** Total Customers · Inactive Customers · Champion Customers · At Risk Customers · Avg Champion Spend (filtered to drilled selection)
+
+**Table columns:** Transaction Date · Transaction Type · Customer Name · Channel · Amount · Fee · RFM Score · Is Fraud · Segment · Gender · State · Risk Score · Category
+
+**Slicers:** Transaction Status · Transaction Type · Year
+
+---
+
+## ⚠️ Page 5 — Failure Analysis
 
 > *"Where is the business losing money and why?"*
 
-**KPIs:**
+**KPIs:** Total Failed: 5,096 · Failed Amount: ₹47.46M · Failure Rate: 10.19% · Fraud Transactions: 630 · Fraud Amount: ₹5.97M
 
-| Metric | Value |
+**Charts:**
+
+| Chart | Key Finding |
 |---|---|
-| Failed Transactions | 5,103 (10.19% failure rate) |
-| Total Failed Amount | ₹4.75 Crore |
-| Fraud Transactions | 632 (₹59.8L) |
-| Highest Failure Type | Interest Credit — 10.80% |
-| Highest Failure Channel | ATM — 10.85% |
-| Most Reliable Channel | Net Banking — 9.58% |
+| Failure Rate by Transaction Type | Interest Credit 10.81% — bank's own auto-credit system failing |
+| Failure Rate by Channel | ATM 10.86% worst, Net Banking 9.59% most reliable |
+| Total Failed Amount by Month | Seasonal spike in April-May period |
+| Failure Rate by Customer Segment | Retail 10.39% highest, Wealth 9.27% lowest |
+| Avg Risk Score by Transaction Status | Failed: 36.21, Pending: 36.14, Success: 36.07 — nearly identical |
+| Fraud vs Genuine Failure | 98.78% genuine failures, only 1.22% fraud |
 
-**Charts:** Failure rate by transaction type · Failure rate by channel · Failed amount by month trend · Fraud vs genuine failure split · Failure rate by customer segment · Risk score vs transaction status
-
-**Key Finding:** Interest Credit (bank's own auto-credit system) has the highest failure rate at 10.80% — not a customer behaviour problem but a core banking infrastructure issue.
-
-**Notable Data Insight:** Risk score is nearly identical across Success (36.06), Failed (36.20), and Pending (36.15) transactions — the risk scoring model is not predicting transaction failure. Called out explicitly as a data quality finding.
+**Notable data insight:** Risk score is almost identical across all transaction statuses — the risk scoring model does not predict failure. Called out explicitly as a data quality finding.
 
 ---
 
-## 📡 Page 5 — Channel Intelligence *(Original)*
+## 🔍 Page 6 — Failure Detail (Drill-Through)
 
-> *"Which channels drive value, and which need fixing?"*
+Accessible by right-clicking any chart on Page 5 → Drill Through → Failure Detail.
 
-**KPIs:**
+**KPIs:** Total Failed Transactions · Total Failed Amount · Fraud Transactions · Fraud Amount (all filtered to drilled selection)
 
-| Metric | Value |
-|---|---|
-| Total Channels | 7 |
-| Highest Avg Transaction | UPI — ₹9,171 |
-| Most Reliable | Net Banking — 9.58% failure |
-| Highest Failure Rate | ATM — 10.85% |
-| Most Used by Volume | Branch — 7,236 transactions |
+**Table columns:** Transaction ID · Date · Transaction Type · Customer ID · Channel · Amount · Fee · Is Fraud · Gender · State · Risk Score · Category
 
-**Charts:** Volume by channel · Avg transaction amount by channel · Failure rate by channel · Channel usage trend by month · Transaction type × channel matrix · Customer segment × channel matrix
-
-**Key Finding:** UPI has the highest average transaction amount (₹9,171) — counterintuitive since UPI is typically used for small daily payments in practice. Branch remains the most-used channel despite digital alternatives — suggests older customer base or trust preference.
+**Slicers:** Is Fraud · Transaction Status · Transaction Type
 
 ---
 
-## 🔍 Part 2 — Python Deep EDA
+## 📡 Page 7 — Channel Intelligence
 
-Full exploratory analysis on the same dataset going beyond dashboard visuals.
+> *"Which channels drive value and which need fixing?"*
 
-**Covers:**
-- Data quality audit — nulls, duplicates, outliers, data type corrections
-- Channel whitespace cleaning (`M@bile App` → `Mobile App`)
-- Statistical distributions per transaction type and customer segment
-- Correlation analysis — amount, fees, tax relationships
-- RFM feature engineering pipeline
-- Outlier detection on transaction amounts using IQR method
-- Monthly trend decomposition
+**KPIs:** Total Amount: ₹455.53M · Total Transactions: 50K · Avg Transaction Value: ₹9.11K · Most Reliable Channel: Net Banking · Highest Failure Channel: ATM
+
+**Charts:**
+
+| Chart | Type | Key Finding |
+|---|---|---|
+| Transaction Volume by Channel | Donut | All 7 channels roughly equal (~14% each) |
+| Avg Transaction Value by Channel | Bar | Mobile App & UPI ₹9.2K highest |
+| Avg Spend: Customer Segment × Channel | Matrix | Wealth via UPI has highest avg spend |
+| Channel Usage Trend by Month | Line (7 channels) | All channels declining mid-year, recovering Q4 |
+| Transaction Type × Channel | Matrix | Loan EMI highest volume across all channels |
+| Failure Rate by Channel | Bar | ATM 10.86% → Net Banking 9.59% |
+
+**Slicers:** Year · Channel · Customer Segment
+
+---
+
+## 📋 Page 8 — Channel Details (Drill-Through)
+
+Accessible by right-clicking any channel on Page 7 → Drill Through → Channel Details.
+
+**KPIs:** Total Amount · Total Transactions · Avg Transaction Value (all filtered to selected channel)
+
+**Table columns:** Transaction ID · Date · Transaction Type · Customer ID · Channel · Amount · Fee · Is Fraud · Gender · State · Risk Score · Category
+
+**Slicers:** Is Fraud · Transaction Status · Transaction Type
+
+---
+
+## 🐍 Part 2 — Python Deep EDA
+
+> 🔨 **Dropping Soon**
+
+Deep statistical analysis on the same dataset — outlier detection, correlation analysis, distribution study per transaction type, and feature engineering pipeline feeding into Part 3.
 
 **Notebook:** `Finance.ipynb`
 
@@ -178,49 +191,33 @@ Full exploratory analysis on the same dataset going beyond dashboard visuals.
 
 ## 🤖 Part 3 — Churn Prediction Model
 
-ML model predicting which customers are at risk of stopping transactions entirely.
+> 🔨 **Dropping Soon**
 
-**Problem Definition:**
-Churn label engineered from transaction data — customers with no successful transaction in 180 days classified as churned (aligned to standard banking early-warning threshold practice).
-
-**Features used:** Recency · Frequency · Monetary · Customer Segment · State · Annual Income · Primary Channel · Primary Transaction Type
-
-**Models trained:**
-- Logistic Regression (baseline)
-- Random Forest
-- XGBoost (final model)
-
-**Evaluation:** Precision · Recall · F1 · ROC-AUC
-
-**Deployment:** Streamlit app — input customer metrics, get churn probability + risk label
+ML model predicting which customers are at risk of becoming inactive. Built on RFM-engineered features using XGBoost, evaluated on precision/recall/AUC, deployed as a Streamlit app.
 
 ---
 
-## 🛠️ Full Tech Stack
+## 🛠️ Tech Stack
 
 | Layer | Tools |
 |---|---|
-| Business Requirements | Microsoft Word |
-| Data Preparation & EDA | Python, Pandas, NumPy, Matplotlib, Seaborn |
-| RFM Segmentation | Python, Pandas |
+| Data Preparation | Python · Pandas · NumPy |
+| RFM Segmentation | Python · Pandas (`rfm_analysis.py`) |
 | Dashboard | Power BI Desktop |
-| ML Modelling | Scikit-learn, XGBoost |
-| Model Deployment | Streamlit |
-| Data | CSV — customers (5K rows), transactions (50K rows), rfm_segments (3.9K rows) |
+| Data | CSV — customers (5K) · transactions (50K) · rfm_segments (3.9K) |
+| Business Requirements | Microsoft Word |
 
 ---
 
-## 📁 Complete Project Structure
+## 📁 Project Structure
 
 ```
 Finance-Analytics-Project/
 │
-├── Finance Analytics Dashboard.pbix   # Power BI — 5 pages
-├── Finance.ipynb                       # Python EDA (Part 2)
-├── rfm_analysis.py                     # RFM scoring script
-├── churn_model.ipynb                   # Churn prediction model (Part 3)
-├── churn_app.py                        # Streamlit deployment
-├── Business Requirements.docx          # Formal requirements
+├── Finance Analytics Dashboard.pbix   # 8-page Power BI dashboard
+├── Finance.ipynb                       # Python EDA (Part 2 — dropping soon)
+├── rfm_analysis.py                     # RFM scoring pipeline
+├── Business Requirements.docx          # Formal requirements document
 ├── customers.csv                       # 5,000 customer records
 ├── finance_transactions.csv            # 50,069 transactions (Jan 2023–Dec 2025)
 ├── rfm_segments.csv                    # 3,978 RFM-scored customers
@@ -229,7 +226,7 @@ Finance-Analytics-Project/
 
 ---
 
-## 🗃️ Dataset Details
+## 🗃️ Dataset
 
 **customers.csv** — 5,000 records
 `customer_id · name · gender · DOB · city · state · occupation · customer_segment · annual_income`
@@ -237,56 +234,41 @@ Finance-Analytics-Project/
 **finance_transactions.csv** — 50,069 records · Jan 2023 – Dec 2025
 `transaction_id · date · account_id · customer_id · type · channel · merchant_category · amount · fee · tax · status · is_fraud · risk_score`
 
-**Transaction Types (10):**
-Bill Payment · Card Payment · Deposit · Fee Charge · Interest Credit · Investment · Loan EMI · Refund · Transfer · Withdrawal
+**Transaction Types (10):** Bill Payment · Card Payment · Deposit · Fee Charge · Interest Credit · Investment · Loan EMI · Refund · Transfer · Withdrawal
 
-**Channels (7):**
-Branch · UPI · ATM · Net Banking · POS · Auto Debit · Mobile App
+**Channels (7):** Branch · UPI · ATM · Net Banking · POS · Auto Debit · Mobile App
 
 ---
 
 ## 🚀 How to Run
 
-### Power BI Dashboard
-```
-1. Download Finance Analytics Dashboard.pbix
+**Power BI Dashboard:**
+1. Download `Finance Analytics Dashboard.pbix`
 2. Open in Power BI Desktop (free)
-3. If data paths break → Transform Data → Source → re-point to CSVs
-```
+3. If paths break → Transform Data → Source → re-point to CSVs
 
-### Python (EDA + RFM + Churn)
+**Python:**
 ```bash
 git clone https://github.com/Precipitation-Rain/Finance-Analytics-Project.git
 cd Finance-Analytics-Project
-
-pip install pandas numpy matplotlib seaborn scikit-learn xgboost streamlit jupyter
-
-# Run RFM analysis
-python rfm_analysis.py
-
-# Open EDA notebook
+pip install pandas numpy matplotlib seaborn jupyter
+python rfm_analysis.py      # generates rfm_segments.csv
 jupyter notebook Finance.ipynb
-
-# Open churn model notebook
-jupyter notebook churn_model.ipynb
-
-# Launch churn prediction app
-streamlit run churn_app.py
 ```
 
 ---
 
-## 💡 What Makes This Project Different
+## 💡 Why This Project Stands Out
 
-**Business Requirements document** — Started by defining exact KPIs and chart specs before touching any tool. This is how real BI delivery works in banking.
+**8-page drill-through system** — Every main analytical page has a corresponding drill-through detail page. One right-click takes you from a KPI to the individual transactions behind it.
 
-**3 original Power BI pages** — RFM segmentation, failure analysis, and channel intelligence were designed independently. Each answers a distinct business question banks actually monitor.
+**Python → Power BI pipeline** — RFM scores computed in Python, loaded into Power BI as a third table. Two tools working together, not siloed.
 
-**Python → Power BI pipeline** — RFM scores computed in Python, loaded into Power BI as a third table. Tools connected, not siloed.
+**Dynamic metric selector** — Page 1 lets you switch between Total Amount, Fees, and Tax — all 6 charts update simultaneously. One page, three analyses.
 
-**Honest data finding** — Risk score shows near-identical values across Success, Failed, and Pending transactions (36.06 / 36.20 / 36.15). The risk scoring model doesn't predict transaction failure. Calling this out explicitly is what separates analysis from chart-making.
+**Honest data finding** — Risk score is nearly identical across Success (36.07), Failed (36.21), and Pending (36.14) statuses. The risk model doesn't predict failure. Calling this out is what separates analysis from chart-making.
 
-**End-to-end coverage** — Dashboard → EDA → ML model covers Data Analyst, Data Scientist, and ML Engineer skillsets in one project.
+**Real business questions** — Every page title is a question: "Where is the business losing money?", "Which channels need fixing?", "Who are your most valuable customers?" — not "Dashboard Page 3".
 
 ---
 
@@ -310,5 +292,5 @@ streamlit run churn_app.py
 ---
 
 <a href="YOUR_YOUTUBE_LINK_HERE">
-  <img src="https://img.shields.io/badge/▶%20Dashboard%20Demo-Check%20it%20out-FF0000?style=for-the-badge&logo=youtube&logoColor=white"/>
+  <img src="https://img.shields.io/badge/▶%20Full%20Dashboard%20Demo-Check%20it%20out-FF0000?style=for-the-badge&logo=youtube&logoColor=white"/>
 </a>
