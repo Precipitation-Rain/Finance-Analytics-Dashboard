@@ -7,15 +7,6 @@ A complete end-to-end financial analytics platform built on 50,069 bank transact
 ![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat&logo=pandas&logoColor=white)
 ![Domain](https://img.shields.io/badge/Domain-Banking%20%26%20Finance-darkgreen?style=flat)
 ![Pages](https://img.shields.io/badge/Dashboard-8%20Pages-blue?style=flat)
-![Status](https://img.shields.io/badge/Status-Active%20Development-orange?style=flat)
-
----
-
-## 📹 Dashboard Demo
-
-<a href="YOUR_YOUTUBE_LINK_HERE">
-  <img src="https://img.shields.io/badge/▶%20Watch%20Full%20Demo-Check%20it%20out-FF0000?style=for-the-badge&logo=youtube&logoColor=white"/>
-</a>
 
 ---
 
@@ -26,7 +17,7 @@ FinSight is a multi-layer financial analytics platform that answers the core que
 **Platform architecture:**
 
 ```
-Business Requirements → Python RFM Engine → 8-Page Power BI Dashboard → Python ML Model (Coming Soon)
+Business Requirements → Python RFM Engine → 8-Page Power BI Dashboard
 ```
 
 ---
@@ -51,7 +42,7 @@ Business Requirements → Python RFM Engine → 8-Page Power BI Dashboard → Py
 **KPIs (5 cards with YoY comparison):**
 Total Amount · Total Transactions · Avg Transaction Value · Total Fees · Total Tax
 
-All KPIs include YoY growth % — Total Amount +43.00% vs previous year, Total Transactions +42.71%, Total Fees +44.02%.
+Full-year transaction value is stable: ₹137.3M in 2023, ₹135.8M in 2024 and ₹137.7M in 2025. The data ends in April 2026, so 2026 should not be compared with a full year.
 
 **Dynamic Metric Selector:** A slicer allows switching the entire page between Total Amount / Total Fees / Total Tax — all 6 charts update simultaneously.
 
@@ -92,7 +83,8 @@ Accessible by right-clicking any chart on Page 1 → Drill Through → Transacti
 **Key Findings:**
 - Champions spend **8.7× more** than Dormant customers
 - Champion avg recency: 42 days vs Dormant: 448 days — scoring validated
-- Retail produces 596 Champions; Wealth only 50 — highest income segment is underengaged
+- Champions are 28.5% of active customers but generate **52% of total spend**
+- Champion share is similar across income groups: 27% of active Retail customers and 26% of active Wealth customers
 - 1,022 customers (20.4%) never completed a successful transaction
 
 **Charts:** Customers by Segment (donut) · Customers by Transaction Count (column) · Avg Recency by Segment (bar) · RFM Segment × Customer Segment (matrix) · Avg Spend by Segment (bar) · RFM Score Distribution (column)
@@ -123,10 +115,10 @@ Accessible by right-clicking any chart on Page 3 → Drill Through → RFM Detai
 
 | Chart | Key Finding |
 |---|---|
-| Failure Rate by Transaction Type | Interest Credit 10.81% — bank's own auto-credit system failing |
+| Failure Rate by Transaction Type | Interest Credit is highest at 10.8% |
 | Failure Rate by Channel | ATM 10.86% worst, Net Banking 9.59% most reliable |
-| Total Failed Amount by Month | Seasonal spike in April-May period |
-| Failure Rate by Customer Segment | Retail 10.39% highest, Wealth 9.27% lowest |
+| Total Failed Amount by Month | April and May are the highest months (2023–2025) |
+| Failure Rate by Customer Segment | Retail 10.4% highest, Wealth 9.3% lowest |
 | Avg Risk Score by Transaction Status | Failed: 36.21, Pending: 36.14, Success: 36.07 — nearly identical |
 | Fraud vs Genuine Failure | 98.78% genuine failures, only 1.22% fraud |
 
@@ -157,8 +149,8 @@ Accessible by right-clicking any chart on Page 5 → Drill Through → Failure D
 | Chart | Type | Key Finding |
 |---|---|---|
 | Transaction Volume by Channel | Donut | All 7 channels roughly equal (~14% each) |
-| Avg Transaction Value by Channel | Bar | Mobile App & UPI ₹9.2K highest |
-| Avg Spend: Customer Segment × Channel | Matrix | Wealth via UPI has highest avg spend |
+| Avg Transaction Value by Channel | Bar | UPI and Mobile App highest, at about ₹9.2K |
+| Avg Spend: Customer Segment × Channel | Matrix | Wealth via Mobile App has the highest average (about ₹9.8K) |
 | Channel Usage Trend by Month | Line (7 channels) | All channels declining mid-year, recovering Q4 |
 | Transaction Type × Channel | Matrix | Loan EMI highest volume across all channels |
 | Failure Rate by Channel | Bar | ATM 10.86% → Net Banking 9.59% |
@@ -179,21 +171,9 @@ Accessible by right-clicking any channel on Page 7 → Drill Through → Channel
 
 ---
 
-## 🐍 Part 2 — Python Deep EDA
+## 🐍 Python Notebook
 
-> 🔨 **Dropping Soon**
-
-Deep statistical analysis on the same dataset — outlier detection, correlation analysis, distribution study per transaction type, and feature engineering pipeline feeding into Part 3.
-
-**Notebook:** `Finance.ipynb`
-
----
-
-## 🤖 Part 3 — Churn Prediction Model
-
-> 🔨 **Dropping Soon**
-
-ML model predicting which customers are at risk of becoming inactive. Built on RFM-engineered features using XGBoost, evaluated on precision/recall/AUC, deployed as a Streamlit app.
+`Finance.ipynb` checks both tables for missing values, duplicates and wrong data types, cleans fees, currency codes, dates and customer names, then builds the RFM segments. The RFM step is also available as a standalone script, `rfm_analysis.py`.
 
 ---
 
@@ -212,16 +192,16 @@ ML model predicting which customers are at risk of becoming inactive. Built on R
 ## 📁 Project Structure
 
 ```
-Finance-Analytics-Project/
+Finance-Analytics-Dashboard/
 │
 ├── Finance Analytics Dashboard.pbix   # 8-page Power BI dashboard
-├── Finance.ipynb                       # Python EDA (Part 2 — dropping soon)
+├── Finance.ipynb                       # Data cleaning and RFM analysis
 ├── rfm_analysis.py                     # RFM scoring pipeline
 ├── Business Requirements.docx          # Formal requirements document
 ├── customers.csv                       # 5,000 customer records
-├── finance_transactions.csv            # 50,069 transactions (Jan 2023–Dec 2025)
+├── finance_transactions.csv            # 50,069 transactions (Jan 2023–Apr 2026)
 ├── rfm_segments.csv                    # 3,978 RFM-scored customers
-└── Images/                             # Dashboard screenshots
+└── Images/                             # Icons used in the dashboard
 ```
 
 ---
@@ -231,7 +211,7 @@ Finance-Analytics-Project/
 **customers.csv** — 5,000 records
 `customer_id · name · gender · DOB · city · state · occupation · customer_segment · annual_income`
 
-**finance_transactions.csv** — 50,069 records · Jan 2023 – Dec 2025
+**finance_transactions.csv** — 50,069 records · Jan 2023 – Apr 2026
 `transaction_id · date · account_id · customer_id · type · channel · merchant_category · amount · fee · tax · status · is_fraud · risk_score`
 
 **Transaction Types (10):** Bill Payment · Card Payment · Deposit · Fee Charge · Interest Credit · Investment · Loan EMI · Refund · Transfer · Withdrawal
@@ -249,9 +229,9 @@ Finance-Analytics-Project/
 
 **Python:**
 ```bash
-git clone https://github.com/Precipitation-Rain/Finance-Analytics-Project.git
-cd Finance-Analytics-Project
-pip install pandas numpy matplotlib seaborn jupyter
+git clone https://github.com/Precipitation-Rain/Finance-Analytics-Dashboard.git
+cd Finance-Analytics-Dashboard
+pip install -r requirements.txt
 python rfm_analysis.py      # generates rfm_segments.csv
 jupyter notebook Finance.ipynb
 ```
@@ -287,10 +267,4 @@ jupyter notebook Finance.ipynb
 </a>
 <a href="https://sites.google.com/view/rajvardhanshewale1771/home">
   <img src="https://img.shields.io/badge/Portfolio-Visit%20Site-4285F4?style=for-the-badge&logo=google&logoColor=white"/>
-</a>
-
----
-
-<a href="YOUR_YOUTUBE_LINK_HERE">
-  <img src="https://img.shields.io/badge/▶%20Full%20Dashboard%20Demo-Check%20it%20out-FF0000?style=for-the-badge&logo=youtube&logoColor=white"/>
 </a>
